@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home storage</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Home Storage">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12161b);--ink:light-dark(#11151a,#f2f5f8);--mute:light-dark(#4d5762,#b0bac5);--line:light-dark(#cbd2d9,#3b4550);--soft:light-dark(#eef2f6,#1e252d);--blue:#1553c7;--link:light-dark(#1553c7,#93b7ff);--hot:#c93a0a;--hd:'Barlow Semi Condensed','Arial Narrow',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,Arial,sans-serif;overflow-x:clip;padding-bottom:92px}
+h1,h2,h3{font-family:var(--hd);line-height:1.08;margin:0}h1{font-size:32px;font-weight:800}h2{font-size:24px}h3{font-size:19px}p{margin:0 0 10px}.mute{color:var(--mute);font-size:15px}.w{max-width:1080px;margin:auto;padding:0 16px}a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{width:100%;min-height:48px;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}textarea{min-height:100px;display:block}
+button{min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;cursor:pointer}.p{background:var(--blue);border-color:var(--blue);color:#fff}.x{color:light-dark(#b3261e,#ff9d94)}button:disabled{opacity:.55}:focus-visible{outline:3px solid #ff8a4c;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}section{padding:20px 0 0}.warn{background:#fff1c9;color:#3b2c00;padding:12px 14px;border-radius:8px;margin:14px 0}
+header{background:var(--blue);color:#fff;padding:16px 0}header p{margin:3px 0 12px;color:#dbe6ff}header input{border:0;background:#fff;color:#11151a;min-height:54px;font-size:18px}header input::placeholder{color:#56606b}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}.chips button{flex:none;border-radius:99px;padding:6px 14px}.chips .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}label{display:block;font-weight:600;font-size:15px;margin-bottom:13px}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.ck{display:flex;flex-wrap:wrap;gap:2px 20px}.ck label{display:flex;gap:8px;align-items:center;min-height:44px;margin:0}.ck input,.ir input[type=checkbox]{width:22px;height:22px;min-height:22px;margin:0;accent-color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;align-items:start;padding-top:6px}
+.card{border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.card>button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:104px 1fr;gap:14px;width:100%;padding:14px 14px 0;align-items:end}.card>button:focus-visible{outline:3px solid #ff8a4c;outline-offset:-3px}
+.txt{align-self:center;padding-bottom:14px}.id{font:800 30px/1 var(--hd);display:block}.nm{font-weight:600;display:block;margin:3px 0 7px;line-height:1.2}.bdg{display:inline-block;background:var(--ink);color:var(--bg);border-radius:4px;padding:3px 8px;font-size:14px;font-weight:600;margin:0 6px 5px 0}.bdg.h{background:var(--hot);color:#fff}.hit{display:block;font-size:15px;color:var(--mute)}.hit b{color:var(--ink)}
+.shape{--w:88%;--h:142px;width:var(--w)}.z0{--w:74%;--h:112px}.z2{--w:96%;--h:166px}.z3{--w:100%;--h:192px}
+.shape .lid{height:17px;border-radius:7px 7px 3px 3px;background:var(--l);box-shadow:inset 0 0 0 1px #0004}.shape .bod{height:var(--h);margin:0 5px;background:var(--b);clip-path:polygon(0 0,100% 0,95% 100%,5% 100%);padding:11px 13px 14px;position:relative;box-shadow:inset 0 0 0 1px #0004}
+.shape .stk{display:block;background:#fff;color:#11151a;border-radius:4px;padding:6px 8px;height:100%;max-height:112px;overflow:hidden;box-shadow:0 0 0 1px #0003}.stk b{font:800 29px/1 var(--hd);display:block}.stk span{font:600 16px/1.15 Barlow,Arial;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}.z0 .stk b{font-size:23px}.z0 .stk span{font-size:14px}
+.shape.clear .bod{background:repeating-linear-gradient(90deg,#fff6 0 2px,#0000 2px 22%),var(--b)}
+.shape.bin .lid{height:0}.shape.bin .bod{clip-path:none;margin:0;border-radius:6px 6px 0 0;padding-top:27px}.shape.bin .bod::before{content:"";position:absolute;top:10px;left:32%;width:36%;height:8px;border-radius:5px;background:#0007}
+.shape.box .lid{height:8px;border-radius:2px;margin:0 2px}.shape.box .bod{clip-path:none;margin:0 4px}.shape.loose .lid{height:22px;width:22px;margin:auto;border-radius:50%;background:none;border:5px solid var(--b);box-shadow:none}.shape.loose .bod{clip-path:none;border-radius:10px 10px 0 0}
+.mini .shape{--h:62px}.mini .z0{--h:46px}.mini .z2{--h:78px}.mini .z3{--h:94px}.mini .shape .lid{height:12px}.mini .shape.bin .lid{height:0}.mini .bod{padding:8px 9px!important}.mini .shape.bin .bod{padding-top:20px!important}.mini .stk{height:auto;padding:5px 6px;text-align:center}.mini .stk b,.mini .z0 .stk b{font-size:17px}.mini .stk span{display:none}.mini .shape.loose .lid{height:18px;width:18px;border-width:4px}
+.top h1{white-space:nowrap;font-size:clamp(23px,6.8vw,32px)}.wall{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:20px 14px}.tote{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative}.tote:focus-visible{outline:3px solid #ff8a4c;outline-offset:3px}.shelf{height:212px;display:flex;align-items:flex-end;justify-content:center;border-bottom:7px solid var(--line)}.tote small{display:block;font-size:14px;line-height:1.25;color:var(--mute);margin-top:7px}.tote small i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px}.tag{position:absolute;right:0;top:4px;z-index:1;background:var(--hot);color:#fff;font:600 13px/1 Barlow,Arial;padding:6px 8px;border-radius:4px}
+.look{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}.look button{flex:none;border-width:2px;padding:6px 11px}.look .on{border-color:var(--hot);background:#fff1c9;color:#3b2c00}.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;border-color:#fff}.seg button{border:0;border-radius:0;color:#fff;background:none;padding:6px 9px;font-size:15px}.seg .on{background:#fff;color:#1553c7}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.g3 select{padding:9px 4px}
+.hero{background:var(--c);color:#fff;position:relative}.hero .w{position:relative;min-height:196px;padding-top:10px;padding-bottom:18px}.hero .t{margin-right:158px}.hero .n{font:800 56px/1 var(--hd);display:block;margin-top:4px}.hero h1{font-size:27px;overflow-wrap:anywhere}.hero p{margin:7px 0 0}.back{all:unset;cursor:pointer;text-decoration:underline;min-height:40px;display:inline-flex;align-items:center}.back:focus-visible{outline:3px solid #fff}.pic{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);position:absolute;right:16px;bottom:0;width:142px}.pic .shape{margin:auto;--h:104px}.pic .z0{--h:84px}.pic .z2{--h:122px}.pic .z3{--h:138px}.pic .stk span{display:none}
+.mtch{background:var(--soft);padding:12px;border-radius:8px;margin-bottom:14px}.mtch canvas{width:100%;max-width:340px;display:block;border-radius:6px;cursor:crosshair;margin:8px 0;touch-action:manipulation}.ln{display:flex;align-items:center;gap:8px;min-height:54px;padding:5px 0;border-bottom:1.5px solid var(--line)}.ln>span:first-child,.ln>input{flex:1}
+.map{position:relative;border-radius:8px;overflow:hidden;background:var(--soft)}.map img{width:100%;display:block}.map .wait{aspect-ratio:4/3;display:grid;place-items:center;color:var(--mute)}.map.put{cursor:crosshair;outline:3px solid var(--hot);outline-offset:2px}.map.put .pn{pointer-events:none;opacity:.6}
+.pn{position:absolute;transform:translate(-50%,-50%);min-height:36px;min-width:44px;padding:3px 8px;border:2px solid #fff;border-radius:6px;background:#1553c7;color:#fff;font:800 18px/1 var(--hd);box-shadow:0 1px 4px #0009}.pn.b{background:#fff;color:#11151a;border:2px dashed #11151a}.pn.hi{background:var(--hot);color:#fff;border:3px solid #fff;z-index:2;font-size:21px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.pick .on{background:var(--hot);border-color:var(--hot);color:#fff}.say{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;margin:12px 0;position:sticky;top:8px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px}.say button{color:inherit;background:none;border-color:currentColor}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}.room{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;display:block}.room:focus-visible{outline:3px solid #ff8a4c}.room .th{height:150px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--mute)}.room .th img{width:100%;height:150px;object-fit:cover;display:block}.room .cap{padding:11px 14px 13px;display:block}.room .cap b{font:700 21px/1.1 var(--hd);display:block}
+.lock{background:var(--blue);color:#fff;padding:34px 0 0}.lock .shelf{height:150px;gap:12px;border-color:#0d3c91;max-width:420px;margin:18px auto 0}.lock .mini{width:92px}
+.open{background:var(--soft);padding:12px 14px 14px;border-top:1.5px solid var(--line)}.open ul{list-style:none;margin:0 0 8px;padding:0}.open li{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1.5px solid var(--line)}.open li small{color:var(--mute);font-size:14px;display:block}.low{color:light-dark(#b4320a,#ff9f7a);font-weight:600}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.ph img,.ph span{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;background:var(--line)}.ph button{width:100%;font-size:14px;padding:4px;margin-top:4px}
+.ir{border:1.5px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}.ir>div:first-child{display:grid;grid-template-columns:70px 1fr;gap:8px}.ir>div+div{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin-top:8px}.ir label{display:flex;gap:6px;align-items:center;margin:0}
+.ls a,.ls button.l{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:74px 1fr;gap:12px;width:100%;padding:11px 0;border-bottom:1.5px solid var(--line)}.ls button.l:focus-visible{outline:3px solid #ff8a4c}.ls b{font:800 20px/1.3 var(--hd)}.ls span span{display:block}
+.steps li{margin-bottom:9px}.bar{height:12px;background:var(--blue);border-radius:3px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--line);z-index:5}nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:760px;margin:auto}nav button{border:0;border-top:4px solid transparent;border-radius:0;padding:14px 0 18px;font-size:14px;color:var(--mute);background:none}nav .on{color:var(--ink);border-color:var(--blue)}
+.toast{position:fixed;left:16px;right:16px;bottom:86px;max-width:520px;margin:auto;background:#11151a;color:#fff;border:1px solid #56606b;padding:12px 16px;border-radius:8px;z-index:9}.pin{max-width:420px;margin:0 auto;padding:22px 16px 0}
+@media(min-width:820px){.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"><header><div class="w"><h1>Home storage</h1><p>Opening your totes</p></div></header></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const {useState, useEffect, useMemo, useRef} = React, html = htm.bind(React.createElement);
+const LISTS = {
+  location:["Furnace room", "Basement under stairs", "Basement storage room", "Gym closet", "Coat closet", "Garage", "Above garage ceiling", "Primary closet", "Bathroom closet", "Guest room closet"],
+  category:["Holiday decor","Clothes","Sports and outdoors","Memorabilia","Electronics","Tools","Hardware","Yard and garden","Kitchen","Bedding and linens","Toys and games","Documents","Household","Other"],
+  season:["Year-round","Winter","Spring","Summer","Fall","Christmas","Halloween","Thanksgiving","Easter","July 4th"],
+  status:["Stored","In use","Needs review","Donate"], person:[],
+  kind:["Tote","Bin or drawer","Box or basket","Loose or hung"],
+  color:["Black","Gray","Clear","White","Red","Orange","Yellow","Green","Blue","Purple","Pink","Brown","Tan"], size:["Small","Medium","Large","Extra large"], spot:["Keep up front","Within reach","Out of the way"]};
+const HEX = {Black:"#2b2f35",Gray:"#87919b",Clear:"#d9e6ee",White:"#f4f6f8",Red:"#c22b2b",Orange:"#e06a16",Yellow:"#efc11d",Green:"#23804a",Blue:"#1f5fc4",Purple:"#6c469f",Pink:"#d7659b",Brown:"#77502f",Tan:"#cdae83"};
+const CAT = {"Holiday decor":"#8a1f4b",Clothes:"#a83f80","Sports and outdoors":"#0a6ea8",Memorabilia:"#6748a3",Electronics:"#36536e",Tools:"#a81f32",Hardware:"#a84d0b","Yard and garden":"#26704a",Kitchen:"#08707a","Bedding and linens":"#5a5fa8","Toys and games":"#9a3a1c",Documents:"#5b5142",Household:"#0b6f73",Other:"#4b4f57"};
+const cat = t => CAT[t.category] || ["#51606e","#0a6ea8","#a83f80","#26704a","#6748a3"][[...String(t.category||"")].reduce((a,c) => a + c.charCodeAt(0), 0) % 5];
+const it = (name,qty=1,note="",keywords="",low=false,value=0) => ({name,qty,note,value,low,keywords});
+const SAMPLE = [
+ {id:"901",name:"Christmas tree trimmings",location:"Basement storage room",category:"Holiday decor",season:"Christmas",status:"Stored",person:"",color:"Red",lid:"Green",size:"Extra large",fragile:true,opened:"2026-12-05",times:2,items:[it("Tree skirt",1,"","xmas"),it("Wreath",2,"24 inch","xmas door"),it("White string lights",4,"50 ft each","xmas")]},
+ {id:"902",name:"Camping gear",location:"Garage",category:"Sports and outdoors",season:"Summer",status:"Stored",person:"",color:"Gray",lid:"Black",size:"Large",heavy:true,opened:"2026-08-14",times:4,items:[it("Two-person tent",1,"","camp",false,120),it("Sleeping bag",4,"","camp",false,45),it("Lantern",2,"needs D batteries","camp light",true)]},
+ {id:"903",name:"Winter coats and boots",location:"Guest room closet",category:"Clothes",season:"Winter",status:"In use",person:"",color:"Clear",lid:"Blue",size:"Large",indoors:true,opened:"2026-12-18",times:6,items:[it("Winter coat",3,"","jacket parka"),it("Snow boots",2,"pairs","shoes"),it("Gloves",5,"pairs")]},
+ {id:"904",name:"Cables and adapters",location:"Basement under stairs",category:"Electronics",season:"Year-round",status:"Stored",person:"",color:"Black",lid:"Yellow",size:"Small",indoors:true,opened:"2026-11-02",times:3,items:[it("HDMI cable",6,"6 ft","tv video"),it("Extension cord",3,"25 ft","power"),it("USB-C charger",2,"","phone power")]},
+ {id:"905",name:"Childhood keepsakes",location:"Garage",category:"Memorabilia",season:"Year-round",status:"Needs review",person:"",color:"Blue",lid:"White",size:"Medium",fragile:true,indoors:true,opened:"2025-03-09",times:1,items:[it("Soccer trophy",3,"","award"),it("Yearbook",2,"","school"),it("School artwork folder",1,"","drawings")]},
+ {id:"906",name:"Bolts and screws",kind:"Bin or drawer",location:"Garage",category:"Hardware",season:"Year-round",status:"Stored",person:"",color:"Yellow",lid:"",size:"Small",opened:"2026-12-12",times:5,items:[it("1/4 inch hex bolts",40,"2 in, galvanized","fastener"),it("Deck screws",1,"#8 x 2-1/2 in, one box","fastener",true)]},
+ {id:"907",name:"Yard tools, left wall",kind:"Loose or hung",location:"Garage",category:"Yard and garden",season:"Summer",status:"Stored",person:"",color:"Green",lid:"",size:"Medium",heavy:true,opened:"2026-10-24",times:7,items:[it("Leaf rake",2),it("Hedge trimmer",1,"","",false,120),it("Garden hose",1,"50 ft")]}
+].map(t => ({kind:"Tote",fragile:false,heavy:false,indoors:false,spot:"",photos:[],...t,notes:"Sample"}));
+
+/* ---------- where data lives: a Google Sheet, or this device ---------- */
+const EXEC = "https://script.google.com/macros/s/AKfycbxAU3SzfoDSvpczSiAM5KXzoD7Exvu9GqB8nBlgFeZhQuVjC3gcJUSbnClRafPffpRQ/exec", shared = true;
+const mem = {}, disk = {get:k => { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set:(k,v) => { mem[k] = v; try { localStorage.setItem(k,v); } catch {} }};
+let pin = disk.get("tt-pin") || "";
+const sheetCall = async (action, arg) => {
+  if (!pin) throw new Error("PIN: Enter the family PIN.");
+  let r; try { const q = await fetch(EXEC, {method:"POST", credentials:"omit", redirect:"follow", body:JSON.stringify({pin,action,arg})}); r = JSON.parse(await q.text()); }
+  catch { throw new Error(navigator.onLine === false ? "This phone is offline. Try again when it has a signal." : "Google Sheets did not answer. Try again in a moment."); }
+  if (r.error) throw new Error(String(r.error).replace(/^(Error|Exception):\s*/,"")); return r.data; };
+const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); };
+const old0 = k => { try { return JSON.parse(disk.get(k)) || []; } catch { return []; } };
+/* one time: carry anything already saved on this device over to the new area names */
+const MOVE = {"Basement under steps": "Basement under stairs", "Primary bedroom closet": "Primary closet", "Guest bedroom closet": "Guest room closet"};
+if (!shared && !disk.get("tt-areas2")) { try {
+  const go = (k, f) => { const v = JSON.parse(disk.get(k)); if (v) disk.set(k, JSON.stringify(f(v))); }, mv = x => ({...x, location:MOVE[x.location] || x.location});
+  go("tt-totes", v => v.map(mv)); go("tt-map", v => ({...v, areas:v.areas.map(mv)})); go("tt-lists", v => v.location ? {...v, location:[...new Set([...LISTS.location, ...v.location.map(l => MOVE[l] || l)])]} : v);
+} catch {} disk.set("tt-areas2","1"); }
+let lists0; try { lists0 = {...LISTS, ...JSON.parse(disk.get("tt-lists") || "{}")}; } catch { lists0 = LISTS; }
+const DRAW = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><path fill="#d9dde0" d="M0 0h800v600H0z"/><path fill="#c3c8cc" d="M0 0h130v500H0z"/><path fill="#9a9fa3" d="M0 600 130 470h670v130z"/><path fill="#6b7177" d="M330 60h8v90h-8zM700 60h8v90h-8zM310 150h420v12H310z"/><path fill="#87919b" d="m390 82 6 68h118l6-68z"/><path fill="#2b2f35" d="M382 70h146v14H382z"/><path fill="#b98" d="M560 92h110v58H560z"/><path fill="#8a6a48" d="M24 190h84v230H24z"/><path stroke="#23804a" stroke-width="9" fill="none" d="M46 205v190M84 205v190M30 395h32M70 395h28"/><path fill="#7b6a55" d="M250 250h12v240h-12zM720 250h12v240h-12zM240 340h500v13H240zM240 480h500v13H240z"/><path fill="#1f5fc4" d="m440 245 7 95h146l7-95z"/><path fill="#f4f6f8" d="M432 232h176v15H432z"/><path fill="#efc11d" d="M520 282h130v58H520z"/><path fill="#7a6410" d="M560 291h50v8h-50z"/></svg>');
+const MAP0 = {areas:[{id:"s1",location:"Garage",name:"Back wall and overhead rack (sample drawing)",photo:"sample"}],pins:[{tote:"902",area:"s1",x:.56,y:.19,behind:""},{tote:"907",area:"s1",x:.085,y:.45,behind:""},{tote:"905",area:"s1",x:.6,y:.42,behind:"906"},{tote:"906",area:"s1",x:.75,y:.53,behind:""}]};
+const keepPic = d => { const id = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2,5); try { localStorage.setItem("tt-ph-"+id, d); } catch { throw new Error("This demo is out of room for photos. The connected version stores them in your Google Drive."); } return id; }, dropPic = id => { try { localStorage.removeItem("tt-ph-"+id); } catch {} };
+function here(action, arg){
+  if (action === "getPhoto") { if (arg.photo === "sample") return DRAW; const d = disk.get("tt-ph-"+arg.photo); if (!d) throw new Error("Photo not found."); return "data:image/jpeg;base64," + d; }
+  let M; try { M = JSON.parse(disk.get("tt-map")) || MAP0; } catch { M = MAP0; }
+  let T; try { T = JSON.parse(disk.get("tt-totes")) || SAMPLE; } catch { T = SAMPLE; }
+  const at = id => T.findIndex(t => t.id === id);
+  if (action === "save") { const t = arg.tote, i = at(t.id); if (arg.isNew && i >= 0) throw new Error(t.id + " is already in use."); T = i < 0 ? [...T,t] : T.map(x => x.id === t.id ? t : x); }
+  if (action === "save") M = {...M, pins:M.pins.filter(p => p.tote !== arg.tote.id || M.areas.find(a => a.id === p.area)?.location === arg.tote.location)};
+  if (action === "addPhoto") { const id = keepPic(arg.data); T = T.map(t => t.id === arg.id ? {...t, photos:[...(t.photos||[]),id]} : t); }
+  if (action === "removePhoto") { dropPic(arg.photo); T = T.map(t => t.id === arg.id ? {...t, photos:t.photos.filter(p => p !== arg.photo)} : t); }
+  if (action === "addArea") M = {...M, areas:[...M.areas,{id:"a"+Date.now().toString(36),location:arg.location,name:arg.name,photo:keepPic(arg.data)}]};
+  if (action === "editArea") M = {...M, areas:M.areas.map(a => a.id !== arg.id ? a : arg.data ? (dropPic(a.photo), {...a,photo:keepPic(arg.data)}) : {...a,name:arg.name})};
+  if (action === "removeArea") { dropPic(M.areas.find(a => a.id === arg.id)?.photo); M = {areas:M.areas.filter(a => a.id !== arg.id), pins:M.pins.filter(p => p.area !== arg.id)}; }
+  if (action === "pin") { const a = M.areas.find(x => x.id === arg.area); M = {...M, pins:[...M.pins.filter(p => p.tote !== arg.tote), {tote:arg.tote,area:arg.area,x:arg.x,y:arg.y,behind:arg.behind||""}]}; T = T.map(t => t.id === arg.tote ? {...t,location:a.location} : t); }
+  if (action === "unpin") M = {...M, pins:M.pins.filter(p => p.tote !== arg.tote)};
+  if (action === "remove") { const ids = arg.ids || [arg.id]; T.filter(t => ids.includes(t.id)).forEach(t => (t.photos||[]).forEach(dropPic)); M = {areas:ids.includes("902") ? M.areas.filter(a => a.id !== "s1") : M.areas, pins:M.pins.filter(p => !ids.includes(p.tote)).map(p => ids.includes(p.behind) ? {...p,behind:""} : p)}; }
+  if (action === "list" && arg.k === "location" && arg.op === "cut" && M.areas.some(a => a.location === arg.from)) throw new Error("Remove the photos of " + arg.from + " first.");
+  if (action === "patch") T = T.map(t => t.id !== arg.id ? t : {...t, ...(arg.fields.openedToday ? {opened:today(), times:(t.times||0)+1} : {}), ...(arg.fields.status ? {status:arg.fields.status} : {})});
+  if (action === "remove") disk.set("tt-retired", JSON.stringify([...new Set([...old0("tt-retired"), ...T.filter(t => t.notes !== "Sample" && (arg.ids || [arg.id]).includes(t.id)).map(t => t.id)])]));
+  if (action === "remove") T = T.filter(t => !(arg.ids || [arg.id]).includes(t.id));
+  if (action === "importAll") arg.totes.forEach(t => { const i = at(t.id); T = i < 0 ? [...T,t] : T.map(x => x.id === t.id ? t : x); });
+  if (action === "list") { const {k,op,from,to} = arg, a = lists0[k]; if (op !== "cut" && a.some(x => x.toLowerCase() === to.toLowerCase())) throw new Error(to + " is already on the list."); lists0 = {...lists0, [k]: op === "add" ? [...a,to] : op === "cut" ? a.filter(x => x !== from) : a.map(x => x === from ? to : x)}; if (op === "rename") { T = T.map(t => t[k] === from ? {...t,[k]:to} : t); if (k === "location") M = {...M, areas:M.areas.map(a => a.location === from ? {...a,location:to} : a)}; } disk.set("tt-lists", JSON.stringify(lists0)); }
+  if (action !== "load") { disk.set("tt-totes", JSON.stringify(T)); disk.set("tt-map", JSON.stringify(M)); }
+  return {totes:T, lists:lists0, url:"", retired:old0("tt-retired"), printed:0, areas:M.areas, pins:M.pins};
+}
+const call = async (action, arg) => shared ? sheetCall(action, arg) : here(action, arg);
+
+/* ---------- helpers ---------- */
+const ago = s => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(s||""); if (!m) return null; const n = new Date(); return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate()) - new Date(+m[1],m[2]-1,+m[3]))/864e5); };
+const when = s => { const a = ago(s); return a === null ? "Never recorded" : a <= 0 ? "Today" : a === 1 ? "Yesterday" : a < 60 ? a + " days ago" : Math.round(a/30.4) + " months ago"; };
+const count = t => t.items.reduce((s,i) => s + (+i.qty||1), 0);
+const old = t => (ago(t.opened) ?? 0) > 548, hot = t => t.indoors && /garage|shed|attic/i.test(t.location);
+const byId = (a,b) => a.id.localeCompare(b.id, "en", {numeric:true});
+const norm = v => { v = String(v ?? "").trim().toUpperCase(); return /^\d+$/.test(v) ? String(+v).padStart(3,"0") : v; }; // Excel turns 001 into 1, so put the zeros back
+const nums = a => a.filter(x => /^\d+$/.test(x)).map(Number);
+const nextId = (D, forLabels) => norm(Math.max(0, ...nums(D.totes.filter(t => t.notes !== "Sample").map(t => t.id)), ...nums(D.retired || []), forLabels ? +D.printed || 0 : 0) + 1);
+const hay = t => [t.id,t.name,t.kind,t.location,t.category,t.season,t.person,t.color,t.size,t.status,t.notes].join(" ").toLowerCase();
+const ihay = i => (i.name + " " + (i.note||"") + " " + (i.keywords||"")).toLowerCase();
+const NUM = {a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12};
+const UNIT = /^(inch(es)?|in|mm|cm|m|ft|foot|feet|yards?|gal(lons?)?|quarts?|oz|ounces?|lbs?|pounds?|way|volts?|v|amps?|watts?|by|x|penny|gauge|grit|ply|piece|person|and)$/i;
+const parseItems = s => s.split(/\n|;|,|\.\s+/).map(x => x.trim().replace(/^(and|also|then|[-*•])\s+/i,"").replace(/\.$/,"")).filter(Boolean).map(x => {
+  let qty = 1, name = x, m = /^(\d{1,4})\s*x\s+(.+)$/i.exec(x);
+  if (m) { qty = +m[1]; name = m[2]; }
+  else if ((m = /^(\S+)\s+(\S+)(.*)$/.exec(x)) && !UNIT.test(m[2]) && !/^[\d\/]/.test(m[2])) { const n = /^\d{1,4}$/.test(m[1]) ? +m[1] : NUM[m[1].toLowerCase()]; if (n) { qty = n; name = m[2] + m[3]; } }
+  return it(name.charAt(0).toUpperCase() + name.slice(1), qty);
+});
+function easter(y){ const a=y%19,b=y/100|0,c=y%100,d=b/4|0,x=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c/4|0,k=c%4,l=(32+2*x+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114; return new Date(y,(n/31|0)-1,n%31+1); }
+const DAYS = {Christmas:y=>new Date(y,11,25),Halloween:y=>new Date(y,9,31),"July 4th":y=>new Date(y,6,4),Easter:easter,Thanksgiving:y=>new Date(y,10,1+(11-new Date(y,10,1).getDay())%7+21)};
+const MONTHS = {Winter:[10,11,0,1,2],Spring:[2,3,4],Summer:[4,5,6,7],Fall:[8,9,10]};
+function spot(t){
+  const S = LISTS.spot, now = new Date();
+  if (S.includes(t.spot)) return [S.indexOf(t.spot), "You set this"];
+  if (t.status === "In use") return [0,"In use now"]; if (t.status === "Donate") return [0,"On its way out"]; if (t.status === "Needs review") return [0,"Waiting on a decision"];
+  const D = DAYS[t.season];
+  if (D) for (const y of [now.getFullYear()-1,now.getFullYear(),now.getFullYear()+1]) { const d = D(y), n = Math.round((d - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5); if (n >= -14 && n <= 42) return [0, n > 0 ? `${t.season} is in ${n} day${n===1?"":"s"}` : `Time for ${t.season}, then pack it away`]; if (n > 42) { d.setDate(d.getDate()-42); return [2,"Bring forward around " + d.toLocaleDateString("en-US",{month:"short",day:"numeric"})]; } }
+  if (MONTHS[t.season]) return MONTHS[t.season].includes(now.getMonth()) ? [0,"In season"] : [2,"Off season until " + t.season.toLowerCase()];
+  const a = ago(t.opened); if (t.category === "Memorabilia") return [2,"Keepsakes, rarely needed"];
+  if (a !== null && a > 180) return [2,`Not opened in ${Math.round(a/30.4)} months`];
+  if (["Tools","Hardware"].includes(t.category) || (t.times||0) >= 4) return [0,"Used often"];
+  return [1,"Used now and then"];
+}
+const lib = (src, get) => get() ? Promise.resolve(get()) : new Promise((ok,no) => { const s = document.createElement("script"); s.src = src; s.onload = () => ok(get()); s.onerror = () => no(new Error("The label tools did not load. Check your signal and try again.")); document.head.append(s); });
+async function saveFile(filename, blob){
+  const d = window.claude?.use ? await window.claude.use("downloads") : null;
+  if (d) return d.save({filename, data:blob});
+  const a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 9000);
+}
+async function shrink(file){
+  const u = URL.createObjectURL(file); try { const im = new Image(); await new Promise((ok,no) => { im.onload = ok; im.onerror = () => no(new Error("That photo could not be read.")); im.src = u; });
+    const k = Math.min(1,1100/Math.max(im.naturalWidth,im.naturalHeight)), c = document.createElement("canvas"); c.width = im.naturalWidth*k|0; c.height = im.naturalHeight*k|0; c.getContext("2d").drawImage(im,0,0,c.width,c.height); return c.toDataURL("image/jpeg",.78).split(",")[1]; } finally { URL.revokeObjectURL(u); }
+}
+
+/* ---------- CSV: one row per item, matching the spreadsheet's column names ---------- */
+const COLS = [["Tote ID","id"],["Name","name"],["Location","location"],["Category","category"],["Season","season"],["Status","status"],["Belongs To","person"],["Color","color"],["Lid Color","lid"],["Size","size"],["Fragile","fragile"],["Heavy","heavy"],["Keep Indoors","indoors"],["Last Opened","opened"],["Times Opened","times"],["Where To Keep","spot"],["Notes","notes"],["Type","kind"]];
+const ICOLS = [["Item","name"],["Quantity","qty"],["Size or Note","note"],["Value Each","value"],["Running Low","low"],["Keywords","keywords"]];
+const yn = v => v === true ? "Yes" : v === false ? "No" : v ?? "";
+const q = v => { let s = String(yn(v)); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+const toCsv = T => "\ufeff" + [[...COLS,...ICOLS].map(c => c[0]), ...[...T].sort(byId).flatMap(t => (t.items.length ? t.items : [null]).map(i => [...COLS.map(c => t[c[1]]), ...ICOLS.map(c => i ? i[c[1]] : "")]))].map(r => r.map(q).join(",")).join("\r\n");
+function readCsv(s){
+  s = s.replace(/^\ufeff/,""); const sep = (s.split("\n")[0].match(/\t/g)||[]).length > 3 ? "\t" : (s.split("\n")[0].match(/;/g)||[]).length > 3 ? ";" : ",", R = [[]]; let f = "", on = false;
+  for (let i = 0; i < s.length; i++) { const c = s[i]; if (on) { if (c === '"') { if (s[i+1] === '"') { f += c; i++; } else on = false; } else f += c; } else if (c === '"') on = true; else if (c === sep) { R[R.length-1].push(f); f = ""; } else if (c === "\n") { R[R.length-1].push(f.replace(/\r$/,"")); f = ""; R.push([]); } else f += c; }
+  R[R.length-1].push(f); return R.filter(r => r.some(x => x.trim()));
+}
+function fromCsv(s, T){
+  const [h,...R] = readCsv(s), H = (h||[]).map(x => x.trim().toLowerCase()), at = n => H.indexOf(n.toLowerCase());
+  if (at("Tote ID") < 0) throw new Error('No "Tote ID" column found. Export a CSV here first and use it as the pattern.');
+  const val = (r,n) => { const i = at(n); return i < 0 ? undefined : (r[i]||"").trim().replace(/^'(?=[=+\-@])/,""); }, yes = v => /^(y|yes|true|x|1)$/i.test(v||""), num = v => +String(v||"").replace(/[$,]/g,"") || 0;
+  const date = v => { if (/^\d{4}-\d\d-\d\d$/.test(v)) return v; const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(v); return m ? `${m[3].length === 2 ? "20"+m[3] : m[3]}-${m[1].padStart(2,"0")}-${m[2].padStart(2,"0")}` : ""; };
+  const M = new Map(), bad = [], hasItems = at("Item") >= 0;
+  R.forEach((r,k) => {
+    const id = norm(val(r,"Tote ID")); if (!/^[A-Z0-9][A-Z0-9-]{0,19}$/.test(id)) return bad.push(k+2);
+    let t = M.get(id);
+    if (!t) { const o = T.find(x => x.id === id); t = {...blank(id), ...(o||{}), id, items:hasItems ? [] : (o?.items || [])};
+      for (const [n,key] of COLS) { const v = val(r,n); if (v === undefined || key === "id") continue; t[key] = ["fragile","heavy","indoors"].includes(key) ? yes(v) : key === "times" ? num(v) : key === "opened" ? date(v) : v; }
+      delete t.rev; delete t.row; t.name ||= id; t.status ||= "Stored"; t.kind ||= "Tote"; M.set(id,t); }
+    const nm = val(r,"Item"); if (nm) t.items.push({name:nm, qty:Math.max(1,Math.round(num(val(r,"Quantity")))||1), note:val(r,"Size or Note")||"", value:num(val(r,"Value Each")), low:yes(val(r,"Running Low")), keywords:val(r,"Keywords")||""});
+  });
+  const L = [...M.values()]; return {list:L, bad, fresh:L.filter(t => !T.some(x => x.id === t.id)).length};
+}
+const blank = id => ({id,name:"",location:"",category:"Household",season:"Year-round",status:"Stored",person:"",color:"Gray",lid:"Black",size:"Medium",kind:"Tote",fragile:false,heavy:false,indoors:false,opened:today(),times:0,spot:"",notes:"",photos:[],items:[]});
+
+/* ---------- pieces ---------- */
+const Bin = ({t}) => html`<div class=${"shape z" + Math.max(0,LISTS.size.indexOf(t.size || "Medium")) + ({"Bin or drawer":" bin","Box or basket":" box","Loose or hung":" loose"}[t.kind] || "") + (t.color === "Clear" ? " clear" : "")} style=${{"--b":HEX[t.color]||"#87919b","--l":HEX[t.lid]||`color-mix(in srgb,${HEX[t.color]||"#87919b"},#000 25%)`}}><div class="lid"></div><div class="bod"><span class="stk"><b>${t.id}</b><span>${t.name}</span></span></div></div>`;
+const flag = t => hot(t) ? "Move indoors" : t.status !== "Stored" ? t.status : old(t) ? "Review" : t.items.some(i => i.low) ? "Running low" : "";
+const Tote = ({t,on}) => html`<button class="tote" style=${{"--c":cat(t)}} aria-label=${t.id + " " + t.name} onClick=${on}><div class="shelf"><${Bin} t=${t}/></div><small><i></i>${t.person ? t.person + ", " : ""}${t.location || "No location"}</small>${flag(t) && html`<span class="tag">${flag(t)}</span>`}</button>`;
+/* Tap the photo to pick up the real color, matched to the closest name on the list */
+const lab = ([R,G2,B]) => { const f = v => { v /= 255; return v > .04045 ? ((v+.055)/1.055)**2.4 : v/12.92; }, a = f(R), b = f(G2), c = f(B), g = v => v > .008856 ? Math.cbrt(v) : 7.787*v+16/116, x = g((a*.4124+b*.3576+c*.1805)/.95047), y = g(a*.2126+b*.7152+c*.0722), z = g((a*.0193+b*.1192+c*.9505)/1.08883); return [116*y-16,500*(x-y),200*(y-z)]; };
+const TONES = {Black:["#16181b","#2b2f35","#3d4147"],Gray:["#6d757d","#87919b","#a4abb2"],White:["#f4f6f8","#dcdfe2","#cfd2d6"],Red:["#c22b2b","#8f1d20","#d8433c"],Orange:["#e06a16","#c4570f","#f08a3a"],Yellow:["#efc11d","#d6a614","#f7d75c"],Green:["#23804a","#14532f","#5a9e4b"],Blue:["#1f5fc4","#173a78","#5a93d6","#2a7f9e"],Purple:["#6c469f","#472a70","#9478c0"],Pink:["#d7659b","#eaa3c2"],Brown:["#77502f","#4f3420"],Tan:["#cdae83","#b8935f"]};
+const nearest = rgb => { const p = lab(rgb); let n = "Gray", m = 1e9; for (const [k,v] of Object.entries(TONES)) for (const h of v) { const q2 = lab([1,3,5].map(i => parseInt(h.slice(i,i+2),16))), d = Math.hypot(p[0]*.7-q2[0]*.7,p[1]-q2[1],p[2]-q2[2]); if (d < m) { m = d; n = k; } } return n; };
+function Match({src,on,done}){
+  const cv = useRef(), [step,setStep] = useState(0);
+  useEffect(() => { const im = new Image(); im.onload = () => { const c = cv.current; if (!c) return; const k = Math.min(1,680/Math.max(im.naturalWidth,im.naturalHeight)); c.width = im.naturalWidth*k|0; c.height = im.naturalHeight*k|0; c.getContext("2d").drawImage(im,0,0,c.width,c.height); }; im.src = "data:image/jpeg;base64," + src; }, [src]);
+  const tap = e => { const c = cv.current, b = c.getBoundingClientRect(), x = (e.clientX-b.left)/b.width*c.width|0, y = (e.clientY-b.top)/b.height*c.height|0, d = c.getContext("2d").getImageData(Math.max(0,x-5),Math.max(0,y-5),11,11).data, s = [0,0,0]; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i+3]) { s[0]+=d[i]; s[1]+=d[i+1]; s[2]+=d[i+2]; n++; } if (!n) return; on(step ? "lid" : "color", nearest(s.map(v => v/n))); step ? done() : setStep(1); };
+  return html`<div class="mtch"><b>${step ? "Now tap the lid" : "Tap the body of the tote"}</b><canvas ref=${cv} onClick=${tap}></canvas><button type="button" onClick=${done}>${step ? "No lid, done" : "Cancel"}</button></div>`;
+}
+const Sel = ({v,on,list,none,label}) => html`<select value=${v} aria-label=${label} onChange=${e => on(e.target.value)}>${none !== undefined && html`<option value="">${none}</option>`}${[...new Set([...list, ...(v ? [v] : [])])].map(x => html`<option key=${x} value=${x}>${x}</option>`)}</select>`;
+function Pick({label,v,on,list,none}){ // a dropdown you can add to
+  const [add,setAdd] = useState(false);
+  return html`<label>${label}${add ? html`<input autoFocus value=${v} placeholder="Type a name" onChange=${e => on(e.target.value)}/>` : html`<select value=${v} onChange=${e => e.target.value === "+" ? (setAdd(true), on("")) : on(e.target.value)}>${none !== undefined && html`<option value="">${none}</option>`}${[...new Set([...list, ...(v ? [v] : [])])].map(x => html`<option key=${x} value=${x}>${x}</option>`)}<option value="+">Add another</option></select>`}</label>`;
+}
+const Sure = ({label,on}) => { const [a,setA] = useState(false); return html`<button type="button" class="x" onBlur=${() => setA(false)} onClick=${() => a ? (setA(false), on()) : setA(true)}>${a ? "Tap again to confirm" : label}</button>`; };
+const pics = {};
+function useSrc(id){ const [v,setV] = useState(null); useEffect(() => { let on = true; if (!id) return; if (pics[id]) { setV([id,pics[id]]); return; } call("getPhoto",{photo:id}).then(d => { if (/^data:image\/(jpeg;base64|svg\+xml),/.test(d)) { pics[id] = d; on && setV([id,d]); } }).catch(() => on && setV([id,""])); return () => { on = false; }; }, [id]); return v && v[0] === id ? v[1] : pics[id]; }
+function Photo({id,name}){ const u = useSrc(id); return u ? html`<img src=${u} alt=${"Photo of " + name}/>` : html`<span></span>`; }
+/* ---------- area photos with tote markers ---------- */
+const pinsOn = (D,a) => D.pins.filter(p => p.area === a.id && D.totes.some(t => t.id === p.tote && t.location === a.location));
+const pinOf = (D,t) => { const p = D.pins.find(p => p.tote === t.id), a = p && D.areas.find(a => a.id === p.area); return a && a.location === t.location ? {p,a} : null; };
+const front = (D,p) => p.behind && D.totes.some(t => t.id === p.behind) ? p.behind : "";
+function AreaPic({D,a,hi,put,onPut,onPin}){
+  const u = useSrc(a.photo), tap = e => { if (!put) return; const b = e.currentTarget.getBoundingClientRect(), c = v => Math.round(Math.min(.97,Math.max(.03,v))*1000)/1000; onPut(c((e.clientX-b.left)/b.width), c((e.clientY-b.top)/b.height)); };
+  return html`<div class=${"map" + (put ? " put" : "")} onClick=${tap}>${u ? html`<img src=${u} alt=${a.name || a.location} draggable="false"/>${[...pinsOn(D,a)].sort((x,y) => !!front(D,y) - !!front(D,x)).map(p => html`<button key=${p.tote} class=${"pn" + (front(D,p) ? " b" : "") + (hi === p.tote ? " hi" : "")} style=${{left:p.x*100+"%",top:p.y*100+"%"}} aria-label=${"Tote " + p.tote + (front(D,p) ? ", behind " + p.behind : "")} onClick=${() => onPin && onPin(p)}>${p.tote}</button>`)}` : html`<div class="wait">${u === "" ? "Photo could not be loaded" : "Loading photo"}</div>`}</div>`;
+}
+function Room({D,room,A,busy,back}){
+  const areas = D.areas.filter(a => a.location === room), T = D.totes.filter(t => t.location === room).sort(byId), un = T.filter(t => !pinOf(D,t)), other = D.totes.filter(t => t.location !== room).sort(byId);
+  const [put,setPut] = useState(""), [sel,setSel] = useState(""), [nm,setNm] = useState(null), add = useRef(), swap = useRef(), swapId = useRef("");
+  const pick = async (e, fn) => { const f = e.target.files[0]; e.target.value = ""; if (f) try { fn(await shrink(f)); } catch (x) { A.say(x.message); } };
+  const cur = sel && D.totes.find(t => t.id === sel), at = cur && pinOf(D,cur);
+  return html`<div class="w"><section><button class="back" onClick=${back}>All areas</button><h1>${room}</h1><p class="mute" style=${{marginTop:6}}>${T.length} tote${T.length===1?"":"s"} here, ${T.length-un.length} marked on a photo.</p></section>
+  ${put && html`<div class="say"><span>Tap the photo where ${put} sits</span><button onClick=${() => setPut("")}>Cancel</button></div>`}
+  ${areas.length > 0 && html`<h3>${un.length ? "Not marked yet" : "Everything here is marked"}</h3><div class="pick">${un.map(t => html`<button key=${t.id} class=${put===t.id?"on":""} onClick=${() => { setSel(""); setPut(put===t.id?"":t.id); }}>${t.id} ${t.name}</button>`)}${other.length > 0 && html`<select aria-label="Bring in a tote from another room" style=${{maxWidth:300}} value="" onChange=${e => { setSel(""); setPut(e.target.value); }}><option value="">Move one here from another room</option>${other.map(t => html`<option key=${t.id} value=${t.id}>${t.id} ${t.name}</option>`)}</select>`}</div>`}
+  ${!areas.length && html`<p>Take a photo of this space. If it has corners or levels, take one for each, such as "Long side of the L" or "Left wall."</p>`}
+  <div class="two">${areas.map(a => html`<section key=${a.id} style=${{paddingTop:8,paddingBottom:14}}>${nm && nm.id === a.id ? html`<div class="ln"><input autoFocus aria-label="Photo name" value=${nm.v} onChange=${e => setNm({...nm,v:e.target.value})}/><button class="p" onClick=${async () => { if (await A.act("editArea",{id:a.id,name:nm.v.trim()})) setNm(null); }}>Save</button></div>` : html`<h2 style=${{marginBottom:10}}>${a.name || "Photo"}</h2>`}
+    <${AreaPic} D=${D} a=${a} hi=${sel} put=${put && !busy} onPut=${async (x,y) => { const id = put; setPut(""); const o = D.pins.find(p => p.tote === id); if (await A.act("pin",{tote:id,area:a.id,x,y,behind:o && o.area === a.id ? o.behind : ""})) setSel(id); }} onPin=${p => setSel(sel === p.tote ? "" : p.tote)}/>
+    ${cur && at && at.a.id === a.id && html`<div class="open" style=${{borderRadius:"0 0 8px 8px"}}><h3>${cur.id} ${cur.name}</h3><p class="mute">${cur.items.slice(0,4).map(i => i.name).join(", ") || "Nothing listed yet"}</p><label>Is it behind or under another tote?<select value=${front(D,at.p)} onChange=${e => A.act("pin",{...at.p,behind:e.target.value})}><option value="">No, I can reach it</option>${T.filter(t => t.id !== cur.id).map(t => html`<option key=${t.id} value=${t.id}>Yes, move ${t.id} ${t.name} first</option>`)}</select></label><div class="row"><button class="p" onClick=${() => A.show(cur.id)}>Open tote</button><button onClick=${() => { setPut(cur.id); setSel(""); }}>Move marker</button><button class="x" onClick=${() => { A.act("unpin",{tote:cur.id}); setSel(""); }}>Remove marker</button></div></div>`}
+    <div class="row"><button onClick=${() => setNm({id:a.id,v:a.name})}>Rename</button><button onClick=${() => { swapId.current = a.id; swap.current.click(); }}>Retake photo</button><${Sure} label="Delete photo" on=${() => A.act("removeArea",{id:a.id},"Photo removed.")}/></div></section>`)}</div>
+  <div class="row"><button class="p" disabled=${busy} onClick=${() => add.current.click()}>${busy ? "Saving" : areas.length ? "Add another photo" : "Add a photo"}</button></div>
+  ${areas.length > 0 && html`<p class="mute">Blue numbers are easy to reach. White numbers with a dashed edge are behind or under something.</p>`}
+  <input id="areapic" ref=${add} type="file" accept="image/*" hidden onChange=${e => pick(e, async data => { if (await A.act("addArea",{location:room,name:areas.length ? "View " + (areas.length+1) : "Main view",data},"Photo saved. Rename it, then mark your totes.")) setSel(""); })}/><input ref=${swap} type="file" accept="image/*" hidden onChange=${e => pick(e, data => A.act("editArea",{id:swapId.current,data},"Photo replaced. Check that the markers still line up."))}/></div>`;
+}
+function Areas({D,lists,A,busy,room,setRoom}){
+  if (room) return html`<${Room} key=${room} D=${D} room=${room} A=${A} busy=${busy} back=${() => setRoom("")}/>`;
+  const R = lists.location.map(l => ({l,a:D.areas.filter(a => a.location === l),n:D.totes.filter(t => t.location === l).length})).sort((x,y) => (y.a.length>0)-(x.a.length>0) || y.n-x.n);
+  return html`<div class="w"><section><h1>Storage areas</h1><p style=${{marginTop:8}}>Pick an area to see photos of it with each tote marked.</p></section><div class="rooms">${R.map(({l,a,n}) => html`<button class="room" key=${l} onClick=${() => { setRoom(l); scrollTo(0,0); }}><div class="th">${a[0] ? html`<${Photo} id=${a[0].photo} name=${l}/>` : "No photo yet"}</div><span class="cap"><b>${l}</b><span class="mute">${n} tote${n===1?"":"s"}, ${a.length} photo${a.length===1?"":"s"}</span></span></button>`)}</div><p class="mute" style=${{marginTop:16}}>Add or rename areas under Settings.</p></div>`;
+}
+function Inside({t,A}){ const D = A.D, w = pinOf(D,t), fr = w && front(D,w.p);
+  const file = useRef(), S = spot(t), flags = [t.fragile && "Fragile, nothing on top", t.heavy && "Heavy, keep it low", t.indoors && "Keep indoors"].filter(Boolean);
+  return html`<ul>${t.items.map((i,k) => html`<li key=${k}><span>${i.name}${(i.note || +i.value > 0) && html`<small>${[i.note, +i.value > 0 && "$" + i.value].filter(Boolean).join(", ")}</small>`}</span><span>${i.low && html`<span class="low">Low </span>`}x ${i.qty}</span></li>`)}${!t.items.length && html`<li>Nothing listed yet.</li>`}</ul>
+    ${hot(t) && html`<p class="warn">These should stay indoors. The garage swings from freezing to hot and humid, so move this one inside.</p>`}
+    ${w && html`<h3 style=${{margin:"16px 0 8px"}}>Where it is</h3><p>${[w.a.location, w.a.name].filter(Boolean).join(": ")}.${fr ? ` Behind or under ${fr}, so move that one first.` : ""}</p><div style=${{maxWidth:460,marginBottom:14}}><${AreaPic} D=${D} a=${w.a} hi=${t.id} onPin=${p => A.show(p.tote)}/></div>`}
+    <p><b>${LISTS.spot[S[0]]}.</b> ${S[1]}.</p><p class="mute">Last opened: ${when(t.opened)}. ${[t.category, t.season, t.size, ...flags].filter(Boolean).join(". ")}.</p>${t.notes && html`<p class="mute">${t.notes}</p>`}
+    ${t.photos?.length > 0 && html`<div class="ph">${t.photos.map(p => html`<div key=${p}><${Photo} id=${p} name=${t.name}/><${Sure} label="Remove" on=${() => A.act("removePhoto",{id:t.id,photo:p})}/></div>`)}</div>`}
+    <div class="row"><button class="p" onClick=${() => A.act("patch",{id:t.id,fields:{openedToday:true}},"Marked as opened today.")}>Opened it today</button><button onClick=${() => A.edit(t)}>Edit</button><button onClick=${() => A.area(t.location)}>${w ? "Change spot" : "Mark its spot"}</button><button onClick=${() => file.current.click()}>Add photo</button><input ref=${file} type="file" accept="image/*" hidden onChange=${async e => { const f = e.target.files[0]; e.target.value = ""; if (f) try { const data = await shrink(f); A.act("addPhoto",{id:t.id,data},"Photo saved."); } catch (x) { A.say(x.message); } }}/>${shared && html`<button onClick=${() => A.label([t.id])}>Print label</button>`}<${Sure} label="Delete" on=${async () => { if (await A.act("remove",{id:t.id},t.id + " deleted.")) A.open(""); }}/></div>`;
+}
+function Card({t,open,words,A}){
+  const hits = words.length ? t.items.filter(i => words.some(w => ihay(i).includes(w))) : [];
+  return html`<article class="card" id=${"c-"+t.id}><button aria-expanded=${open} onClick=${() => A.expand(open ? "" : t.id)}><div class="mini"><${Bin} t=${t}/></div><span class="txt"><span class="id">${t.id}</span><span class="nm">${t.name}</span><span class="bdg">${t.location || "No location"}</span>${flag(t) && html`<span class="bdg h">${flag(t)}</span>`}${hits.length ? html`<span class="hit"><b>${hits.slice(0,3).map(i => i.name).join(", ")}</b></span>` : html`<span class="hit">${count(t)} item${count(t)===1?"":"s"}${t.person ? ", " + t.person : ""}</span>`}</span></button>${open && html`<div class="open"><${Inside} t=${t} A=${A}/></div>`}</article>`;
+}
+const Detail = ({t,A}) => html`<div class="hero" style=${{"--c":cat(t)}}><div class="w"><button class="back" onClick=${() => A.open("")}>All storage</button><div class="t"><span class="n">${t.id}</span><h1>${t.name}</h1><p>${[t.location || "No location", t.person && "Belongs to " + t.person].filter(Boolean).join(", ")}</p></div><div class="pic"><${Bin} t=${t}/></div></div></div><main class="w open" style=${{background:"none",border:0}}><h2 style=${{margin:"14px 0 6px"}}>What's inside (${count(t)})</h2><${Inside} t=${t} A=${A}/></main>`;
+function Form({f,setF,lists,A,busy}){
+  const pic = useRef(), s = (k,v) => setF(o => ({...o,t:{...o.t,[k]:v}})), t = f.t, items = t.items, si = (n,k,v) => s("items",items.map((i,x) => x === n ? {...i,[k]:v} : i));
+  const go = ev => { ev.preventDefault(); const id = norm(t.id); if (!/^[A-Z0-9][A-Z0-9-]{0,19}$/.test(id)) return A.say("Give it a number, such as 001."); if (!t.name.trim()) return A.say("Give the tote a name."); A.save({...t,id,name:t.name.trim(),items:[...items.filter(i => i.name.trim()).map(i => ({...i,qty:Math.max(1,parseInt(i.qty)||1),value:+String(i.value).replace(/[$,]/g,"")||0})), ...parseItems(f.quick)]}, f.isNew, f.pic); };
+  return html`<form class="w" onSubmit=${go}><section><h1>${f.isNew ? "Add storage" : "Edit " + t.id}</h1></section><div class="two" style=${{marginTop:14}}><div>
+  <div class="g2">${f.isNew && html`<label>Tote number<input value=${t.id} inputMode="numeric" onChange=${e => s("id",e.target.value)}/></label>`}<${Pick} label="Location" v=${t.location} on=${v => s("location",v)} list=${lists.location} none="Not placed yet"/></div>
+  <label>Name<input value=${t.name} placeholder="Winter coats and boots" onChange=${e => s("name",e.target.value)}/></label>
+  <label>Quick add items<textarea value=${f.quick} placeholder="Three winter coats, snow boots, 2 x gloves" onChange=${e => setF({...f,quick:e.target.value})}></textarea></label><p class="mute">Separate with commas or new lines. To talk instead of type, tap the box, then the microphone on your keyboard.</p>
+  ${items.length > 0 && html`<h3 style=${{margin:"16px 0 8px"}}>Items</h3>${items.map((i,n) => html`<div class="ir" key=${n}><div><input aria-label="Quantity" inputMode="numeric" value=${i.qty} onChange=${e => si(n,"qty",e.target.value)}/><input aria-label="Item" value=${i.name} onChange=${e => si(n,"name",e.target.value)}/></div><div><input aria-label="Size or note" placeholder="Size or note" value=${i.note} onChange=${e => si(n,"note",e.target.value)}/><label><input type="checkbox" checked=${!!i.low} onChange=${e => si(n,"low",e.target.checked)}/>Low</label><button type="button" class="x" onClick=${() => s("items",items.filter((_,x) => x !== n))}>Remove</button></div></div>`)}`}</div>
+  <div><h3 style=${{margin:"4px 0 10px"}}>What it looks like</h3>${f.pic && f.matching ? html`<${Match} src=${f.pic} on=${s} done=${() => setF(o => ({...o,matching:false}))}/>` : html`<div class="row"><button type="button" onClick=${() => pic.current.click()}>Match color from a photo</button></div>`}<input id="pic" ref=${pic} type="file" accept="image/*" hidden onChange=${async e => { const x = e.target.files[0]; e.target.value = ""; if (x) try { const d = await shrink(x); setF(o => ({...o,pic:d,matching:true})); } catch (y) { A.say(y.message); } }}/>
+  <div class="g2"><label>Color<${Sel} v=${t.color} on=${v => s("color",v)} list=${lists.color} none="Not set"/></label><label>Lid<${Sel} v=${t.lid} on=${v => s("lid",v)} list=${lists.color} none="Same as tote"/></label><label>Size<${Sel} v=${t.size} on=${v => s("size",v)} list=${lists.size}/></label><label>Type<${Sel} v=${t.kind} on=${v => s("kind",v)} list=${lists.kind}/></label></div><div class="shelf" style=${{maxWidth:200,margin:"0 auto 18px"}}><${Bin} t=${{...t,name:t.name || "Name"}}/></div>
+  <div class="g2"><${Pick} label="Category" v=${t.category} on=${v => s("category",v)} list=${lists.category}/><label>Season<${Sel} v=${t.season} on=${v => s("season",v)} list=${lists.season}/></label><${Pick} label="Belongs to (optional)" v=${t.person} on=${v => s("person",v)} list=${lists.person} none="General"/><label>Status<${Sel} v=${t.status} on=${v => s("status",v)} list=${lists.status}/></label></div>
+  <label>Where to keep it<${Sel} v=${t.spot} on=${v => s("spot",v)} list=${LISTS.spot} none="Let the app decide"/></label>
+  <div class="ck">${[["fragile","Fragile"],["heavy","Heavy"],["indoors","Keep indoors"]].map(([k,l]) => html`<label key=${k}><input type="checkbox" checked=${!!t[k]} onChange=${e => s(k,e.target.checked)}/>${l}</label>`)}</div>
+  <label style=${{marginTop:8}}>Notes<input value=${t.notes} onChange=${e => s("notes",e.target.value)}/></label></div></div>
+  <div class="row"><button class="p" disabled=${busy}>${busy ? "Saving" : "Save"}</button><button type="button" onClick=${() => A.cancel()}>Cancel</button></div></form>`;
+}
+function Report({T,A}){
+  const G3 = [[],[],[]]; T.forEach(t => { const s = spot(t); G3[s[0]].push([t,s[1]]); }); const Z = {}; T.forEach(t => { const z = Z[t.location || "No location"] ||= [0,0]; z[0]++; z[1] += count(t); }); const top = Math.max(1,...Object.values(Z).map(z => z[0]));
+  const R = (t,w) => html`<button class="l" key=${t.id} onClick=${() => A.show(t.id)}><b>${t.id}</b><span><span>${t.name}</span><span class="mute">${w}</span></span></button>`, low = T.flatMap(t => t.items.filter(i => i.low).map(i => [t,i]));
+  return html`<div class="w"><section><h1>What goes where</h1><p class="mute" style=${{marginTop:8}}>Based on the season, when you last opened it, and what you marked.</p></section><div class="two">${LISTS.spot.map((h,n) => html`<section key=${h}><h2>${h} (${G3[n].length})</h2><div class="ls">${G3[n].map(([t,w]) => R(t, w + (t.location ? ". " + t.location : "")))}${!G3[n].length && html`<p class="mute">Nothing here.</p>`}</div></section>`)}
+  <section><h2>Totes by location</h2>${Object.entries(Z).sort((a,b) => b[1][0]-a[1][0]).map(([k,z]) => html`<div key=${k} style=${{margin:"12px 0"}}><div>${k}: <b>${z[0]}</b> tote${z[0]===1?"":"s"}, ${z[1]} items</div><div class="bar" style=${{width:z[0]/top*100+"%"}}></div></div>`)}</section>
+  <section><h2>Longest since opened</h2><div class="ls">${[...T].sort((a,b) => (a.opened||"").localeCompare(b.opened||"")).slice(0,12).map(t => R(t, when(t.opened) + (old(t) ? ". Keep it or donate it?" : "")))}</div></section>
+  <section><h2>Running low</h2><div class="ls">${low.map(([t,i],k) => html`<button class="l" key=${k} onClick=${() => A.show(t.id)}><b>${t.id}</b><span><span>${i.name}</span><span class="mute">${i.note}</span></span></button>`)}${!low.length && html`<p class="mute">Nothing marked low.</p>`}</div></section></div></div>`;
+}
+const SHEETS = {a:{t:'Avery 94104, 2.5" square, 9 per sheet',c:3,r:3,w:2.5,h:2.5,x:.375,y:1,px:2.625,py:3.25},b:{t:'Avery 8163, 2" x 4", 10 per sheet (also 18163, 5163)',c:2,r:5,w:4,h:2,x:.15625,y:.5,px:4.1875,py:2}};
+async function labelPdf(ids, url, S, skip){
+  const [Q,P] = await Promise.all([lib("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js",()=>window.qrcode),lib("https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js",()=>window.jspdf)]), d = new P.jsPDF({unit:"in",format:"letter"}); let pg = 0;
+  ids.forEach((id,n) => { const k = n + skip, p = Math.floor(k/(S.c*S.r)), s = k%(S.c*S.r); while (pg < p) { d.addPage(); pg++; }
+    const x = S.x + (s%S.c)*S.px, y = S.y + Math.floor(s/S.c)*S.py, qr = Q(0,"M"); qr.addData(url + "?tote=" + encodeURIComponent(id)); qr.make();
+    const wide = S.w > S.h*1.5, z = wide ? 1.64 : 1.72, m = qr.getModuleCount(), u = z/m, qx = wide ? x+.2 : x+(S.w-z)/2, qy = wide ? y+.18 : y+.13; d.setFillColor(0,0,0);
+    for (let r=0;r<m;r++) for (let c=0;c<m;c++) if (qr.isDark(r,c)) { let e=c; while (e+1<m && qr.isDark(r,e+1)) e++; d.rect(qx+c*u,qy+r*u,(e-c+1)*u,u*1.01,"F"); c=e; }
+    d.setFont("helvetica","bold"); d.setFontSize(10); const room = wide ? 1.85 : 2.2, f = Math.min(wide ? 72 : 36, 10*room/d.getTextWidth(id)); d.setFontSize(f); wide ? d.text(id,x+2.94,y+S.h/2+f/72*.35,{align:"center"}) : d.text(id,x+S.w/2,y+2.31,{align:"center"}); });
+  return d.output("blob");
+}
+function Labels({D,A,busy}){
+  const [k,setK] = useState("b"), [from,setFrom] = useState(nextId(D,true)), [n,setN] = useState("5"), [c,setC] = useState("2"), [skip,setSkip] = useState("0");
+  const m = /^(.*?)(\d+)$/.exec(norm(from)), S = SHEETS[k], ids = m ? Array.from({length:Math.min(300,Math.max(1,parseInt(n)||1))},(_,i) => m[1] + String(+m[2]+i).padStart(m[2].length,"0")).flatMap(x => Array(+c).fill(x)) : [];
+  return html`<div class="w"><section><h1>Print labels</h1><p style=${{marginTop:8}}>Two per tote: one on the lid, one on a short side. Print a batch ahead, stick one on, then scan it to add the contents.${+D.printed > 0 ? ` Printed so far: through ${norm(D.printed)}.` : ""}</p>${!shared && html`<p class="warn">QR labels turn on when the app runs from your Google Sheet, because each code has to point at your own app link. Hold off printing until then. The steps are under Settings.</p>`}</section>
+  <div style=${{maxWidth:520}}><label>Label sheet<select value=${k} onChange=${e => setK(e.target.value)}>${Object.entries(SHEETS).reverse().map(([x,s]) => html`<option key=${x} value=${x}>${s.t}</option>`)}</select></label>
+  <div class="g2"><label>First number<input inputMode="numeric" value=${from} onChange=${e => setFrom(e.target.value)}/></label><label>How many totes<input inputMode="numeric" value=${n} onChange=${e => setN(e.target.value)}/></label><label>Labels per tote<${Sel} v=${c} on=${setC} list=${["1","2","3"]}/></label><label>Labels already used<input inputMode="numeric" value=${skip} onChange=${e => setSkip(e.target.value)}/></label></div>
+  ${shared && html`<button class="p" disabled=${busy || !ids.length} onClick=${() => A.label(ids,S,Math.min(S.c*S.r-1,Math.max(0,parseInt(skip)||0)))}>${busy ? "Working" : "Make the PDF"}</button>`}<p class="mute" style=${{marginTop:12}}>Print at 100% or Actual size, not Fit to page. Try one sheet on plain paper first.</p></div></div>`;
+}
+const inUse = (T,k,v) => T.filter(t => t[k] === v).length;
+function Lists({T,lists,A}){
+  const [ed,setEd] = useState(null), [add,setAdd] = useState({});
+  return Object.entries({location:"Rooms and closets",person:"People",category:"Categories"}).map(([k,l]) => html`<section key=${k}><h2>${l}</h2>${lists[k].map(v => ed && ed.k === k && ed.from === v ? html`<div class="ln" key=${v}><input autoFocus aria-label="New name" value=${ed.to} onChange=${e => setEd({...ed,to:e.target.value})}/><button class="p" onClick=${async () => { const to = ed.to.trim(); if (!to || to === v) return setEd(null); if (await A.act("list",{k,op:"rename",from:v,to},"Renamed everywhere.")) setEd(null); }}>Save</button></div>` : html`<div class="ln" key=${v}><span>${v} <span class="mute">${inUse(T,k,v) || ""}</span></span><button onClick=${() => setEd({k,from:v,to:v})}>Rename</button>${!inUse(T,k,v) && html`<button class="x" onClick=${() => A.act("list",{k,op:"cut",from:v},v + " removed.")}>Remove</button>`}</div>`)}
+  <div class="ln"><input aria-label=${"Add to " + l} placeholder="Add one" value=${add[k] || ""} onChange=${e => setAdd({...add,[k]:e.target.value})}/><button class="p" onClick=${async () => { const to = (add[k]||"").trim(); if (to && await A.act("list",{k,op:"add",to},"Added.")) setAdd({...add,[k]:""}); }}>Add</button></div></section>`);
+}
+function Data({T,lists,A,busy}){
+  const f = useRef(), [imp,setImp] = useState(null), smp = T.filter(t => t.notes === "Sample");
+  return html`<div class="w"><section><h1>Settings</h1><p style=${{marginTop:8}}>${shared ? "Everything saves to your Google Sheet, so the whole family sees the same list." : "This copy saves on this device only. The steps below connect it to your Google Sheet so the family shares one list."}</p></section><div class="two"><div>
+  <section><h2>Excel and Google Sheets</h2><p class="mute">The CSV has one row per item, with the same column names as the workbook.</p><div class="row"><button class="p" onClick=${() => saveFile(`totes ${today()}.csv`, new Blob([toCsv(T)],{type:"text/csv"})).catch(() => A.say("Nothing was saved."))}>Export to CSV</button><button onClick=${() => f.current.click()}>Import from CSV</button></div>
+  <input id="csv" ref=${f} type="file" accept=".csv,.txt,text/csv" hidden onChange=${async e => { const x = e.target.files[0]; e.target.value = ""; if (x) try { const r = fromCsv(await x.text(), T); r.list.length ? setImp(r) : A.say("No totes found in that file."); } catch (y) { A.say(y.message); } }}/>
+  ${imp && html`<div class="warn"><p><b>${imp.fresh} new, ${imp.list.length - imp.fresh} replaced.</b> For those totes, the file's item list replaces what is here. Other totes stay as they are.${imp.bad.length ? ` Skipped rows without a valid tote ID: ${imp.bad.slice(0,8).join(", ")}.` : ""}</p><div class="row"><button class="p" disabled=${busy} style=${{color:"#fff"}} onClick=${async () => { if (await A.act("importAll",{totes:imp.list},"Import finished.")) setImp(null); }}>Import</button><button style=${{background:"#fff",color:"#111"}} onClick=${() => setImp(null)}>Cancel</button></div></div>`}</section>
+  ${smp.length > 0 && html`<section><h2>Samples</h2><p class="mute">${smp.length} sample totes (901 and up) are here so you can try things out. Yours start at 001.</p><${Sure} label="Clear the samples" on=${() => A.act("remove",{ids:smp.map(t => t.id)},"Samples cleared.")}/></section>`}</div>
+  <div>${shared ? html`<section><h2>This phone</h2><p class="mute">Forget the family PIN on this phone.</p><button onClick=${() => { pin = ""; disk.set("tt-pin",""); A.lock(); }}>Sign out</button></section>` : html`<section><h2>Share it with no Claude sign-in</h2><ol class="steps"><li>On a computer, open the Home Storage Google Sheet.</li><li>Go to Extensions, then Apps Script. Paste in Code.gs, and set your family PIN on the first line.</li><li>Add an HTML file named Index and paste in Index.html.</li><li>Deploy as a web app. Execute as: Me. Who has access: Anyone.</li><li>Text the link and PIN to the family, and add it to each Home Screen.</li></ol></section>`}</div><div><${Lists} T=${T} lists=${lists} A=${A}/></div></div></div>`;
+}
+
+/* ---------- app ---------- */
+const ATT = {"Move indoors":hot,"Needs review":t => t.status === "Needs review" || old(t),"Donate":t => t.status === "Donate","Running low":t => t.items.some(i => i.low)};
+function App(){
+  const [D,setD] = useState(null), [err,setErr] = useState(""), [locked,setLocked] = useState(false), [try1,setTry] = useState("");
+  const [tab,setTab] = useState("home"), [qs,setQ] = useState(""), [loc,setLoc] = useState(""), [who,setWho] = useState(""), [st,setSt] = useState(""), [open,setOpen] = useState(""), [exp,setExp] = useState(""), [kat,setKat] = useState(""), [att,setAtt] = useState(""), [room,setRoom] = useState(""), [mode,setMode] = useState(disk.get("tt-mode") || "wall"), [f,setF] = useState(null), [busy,setBusy] = useState(false), [msg,setMsg] = useState("");
+  const tm = useRef(), want = useRef(""), say = m => { setMsg(m); clearTimeout(tm.current); tm.current = setTimeout(() => setMsg(""), 4500); };
+  const fail = x => { const m = x?.message || String(x); if (/^PIN:/.test(m)) { setLocked(true); setErr(pin ? m.replace("PIN: ","") : ""); } else if (/^STALE:/.test(m)) { say(m.replace("STALE: ","")); setF(null); setTab("home"); refresh(); } else return m.replace("SETUP: ",""); return ""; };
+  const refresh = async () => { try { const d = await call("load"); setD(d); setLocked(false); setErr(""); return d; } catch (x) { const m = fail(x); if (m) setErr(m); } };
+  const land = d => { if (!d) return; if (location.search) history.replaceState(null,"",location.pathname); const id = want.current; want.current = ""; if (!id) return; if (d.totes.some(t => t.id === id)) show(id); else { setF({isNew:true,t:blank(id),quick:""}); setTab("add"); say(id + ((d.retired||[]).includes(id) ? " was deleted before. Use it only if this label is still on the tote." : " is a new label. Fill it in.")); } };
+  const show = id => { setQ(""); setLoc(""); setWho(""); setSt(""); setKat(""); setAtt(""); setTab("home"); setOpen(id); scrollTo(0,0); };
+  useEffect(() => { const go = async id => { want.current = id ? norm(id).slice(0,20) : ""; land(await refresh()); }; go(new URLSearchParams(location.search).get("tote"));
+    const back = () => { if (shared && document.visibilityState === "visible" && pin) refresh(); }; document.addEventListener("visibilitychange",back); return () => document.removeEventListener("visibilitychange",back); }, []);
+  const act = async (a, arg, ok) => { setBusy(true); try { setD(await call(a,arg)); ok && say(ok); return true; } catch (x) { const m = fail(x); if (m) say(m); return false; } finally { setBusy(false); } };
+  const A = {say, act, show, D, area:l => { if (!l) return say("Pick a room for this tote first, under Edit."); setRoom(l); setTab("areas"); scrollTo(0,0); }, open:id => { setOpen(id); scrollTo(0,0); }, expand:setExp, lock:() => { setD(null); setLocked(true); setErr(""); },
+    edit:t => { setF({isNew:false,t:{...t,items:t.items.map(i => ({...i}))},quick:""}); setTab("add"); scrollTo(0,0); }, cancel:() => { setF(null); setTab("home"); },
+    save:async (t,isNew,pic) => { if (await act("save",{tote:t,isNew},"Saved.")) { if (pic) await act("addPhoto",{id:t.id,data:pic},"Saved with its photo."); setF(null); show(t.id); } },
+    label:async (ids,S=SHEETS.b,skip=0) => { setBusy(true); try { await saveFile(`labels ${ids[0]}.pdf`, await labelPdf(ids,location.origin + location.pathname.replace(/index\.html$/,""),S,skip)); const top = Math.max(0,...nums(ids)); if (top > (+D.printed||0)) setD(await call("printed",{n:top})); } catch (x) { say(x?.message || "The labels were not saved."); } setBusy(false); }};
+  const T = D?.totes || [], lists = D ? {...LISTS, ...Object.fromEntries(Object.entries(D.lists).filter(([,v]) => v.length))} : LISTS;
+  const words = qs.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const L = useMemo(() => T.filter(t => (!loc || t.location === loc) && (!who || t.person === who) && (!st || t.status === st) && (!kat || t.category === kat) && (!att || ATT[att](t)) && words.every(w => hay(t).includes(w) || t.items.some(i => ihay(i).includes(w)))).sort((a,b) => (b.id === norm(qs)) - (a.id === norm(qs)) || byId(a,b)), [D,qs,loc,who,st,kat,att]);
+  const go = k => { if (k === "home") setOpen(""); if (k === "areas") setRoom(""); if (k === "add" && !f) setF({isNew:true,t:blank(nextId(D)),quick:""}); setTab(k); scrollTo(0,0); };
+  if (locked) return html`<div class="lock"><div class="w"><h1 style=${{textAlign:"center"}}>Home storage</h1><div class="shelf">${SAMPLE.slice(0,3).map((t,n) => html`<div class="mini" key=${n}><${Bin} t=${{...t,id:"00"+(n+1)}}/></div>`)}</div></div></div><div class="pin"><form onSubmit=${async ev => { ev.preventDefault(); setErr(""); setBusy(true); pin = try1.trim(); const d = await refresh(); if (d) { disk.set("tt-pin",pin); setTry(""); land(d); } setBusy(false); }}><label>Family PIN<input autoFocus type="text" autoComplete="off" autoCapitalize="none" value=${try1} onChange=${e => setTry(e.target.value)}/></label>${err && html`<p class="low">${err}</p>`}<button class="p" disabled=${busy || !try1}>${busy ? "Checking" : "Open"}</button></form></div>`;
+  if (!D) return html`<header><div class="w"><h1>Home storage</h1><p>${err ? "Something needs fixing" : "Opening your totes"}</p></div></header>${err && html`<div class="w"><p class="warn">${err}</p><button onClick=${refresh}>Try again</button></div>`}`;
+  const cur = open && T.find(t => t.id === open), atts = Object.entries(ATT).map(([k,f]) => [k,T.filter(f).length]).filter(x => x[1]);
+  const places = lists.location.filter(l => T.some(t => t.location === l));
+  return html`${tab === "home" && cur && html`<${Detail} key=${cur.id} t=${cur} A=${A}/>`}${tab === "home" && !cur && html`<header><div class="w"><div class="top"><h1>Home storage</h1><div class="seg"><button class=${mode==="wall"?"on":""} onClick=${() => { setMode("wall"); disk.set("tt-mode","wall"); }}>Shelves</button><button class=${mode==="list"?"on":""} onClick=${() => { setMode("list"); disk.set("tt-mode","list"); }}>List</button></div></div><p>${T.length} piece${T.length===1?"":"s"} of storage, ${T.reduce((s,t) => s+count(t),0)} items</p><input type="search" id="q" value=${qs} aria-label="Search" placeholder="Search an item, tag or tote number" onChange=${e => setQ(e.target.value)}/></div></header>
+  <main class="w"><div class="chips"><button class=${loc?"":"on"} onClick=${() => setLoc("")}>All</button>${places.map(l => html`<button key=${l} class=${l===loc?"on":""} onClick=${() => setLoc(l)}>${l}</button>`)}</div><div class="g3"><${Sel} label="Category" v=${kat} on=${setKat} list=${lists.category.filter(c => T.some(t => t.category === c))} none="Any type"/><${Sel} label="Person" v=${who} on=${setWho} list=${lists.person} none="Anyone"/><${Sel} label="Status" v=${st} on=${setSt} list=${lists.status} none="Any status"/></div>
+  ${atts.length > 0 && html`<div class="look">${atts.map(([k,n]) => html`<button key=${k} class=${att===k?"on":""} aria-pressed=${att===k} onClick=${() => setAtt(att===k?"":k)}>${k} <b>${n}</b></button>`)}</div>`}
+  ${mode === "wall" && !words.length ? html`<div class="wall">${L.map(t => html`<${Tote} key=${t.id} t=${t} on=${() => A.open(t.id)}/>`)}</div>` : html`<div class="cards">${L.map(t => html`<${Card} key=${t.id} t=${t} open=${exp===t.id} words=${words} A=${A}/>`)}</div>`}${!L.length && html`<section><h2>${T.length ? "Nothing matches" : "No totes yet"}</h2><p class="mute">${T.length ? "Try a shorter word, or choose All." : "Tap Add to start with your first one."}</p></section>`}</main>`}
+  ${tab === "add" && f && html`<${Form} key=${f.isNew ? "new" : f.t.id} f=${f} setF=${setF} lists=${lists} A=${A} busy=${busy}/>`}${tab === "areas" && html`<${Areas} D=${D} lists=${lists} A=${A} busy=${busy} room=${room} setRoom=${setRoom}/>`}${tab === "report" && html`<${Report} T=${T} A=${A}/>`}${tab === "labels" && html`<${Labels} key=${D.printed} D=${D} A=${A} busy=${busy}/>`}${tab === "data" && html`<${Data} T=${T} lists=${lists} A=${A} busy=${busy}/>`}
+  <nav><div>${[["home","Totes"],["add","Add"],["areas","Areas"],["report","Report"],["labels","Labels"],["data","Settings"]].map(([k,l]) => html`<button key=${k} class=${tab===k?"on":""} aria-current=${tab===k?"page":null} onClick=${() => go(k)}>${l}</button>`)}</div></nav>${msg && html`<div class="toast" role="status">${msg}</div>`}`;
+}
+ReactDOM.createRoot(document.getElementById("app")).render(html`<${App}/>`);
+}
+</script></body></html>
