@@ -141,6 +141,14 @@ const groupFor = season => BLOCKS[season] ? season : REST;
 const nextFor = (D, season, floor=0) => { const used = new Set(nums([...D.totes.map(t => t.id), ...(D.retired||[])])), B = BLOCKS[season], g = groupFor(season), top = Math.max(floor, ...[...used].filter(n => n < 900 && groupOf(String(n)) === g));
   if (B) { let n = Math.max(B[0], top + 1); while (used.has(n)) n++; if (n <= B[1]) return norm(n); for (n = B[0]; n <= B[1]; n++) if (!used.has(n) && n > floor) return norm(n); return nextFor(D, ""); }
   let n = Math.max(restFrom, top + 1); while (used.has(n)) n++; return norm(n); };
+/* Phones hold on to an old copy of the page. Ask for the newest one on opening, and switch to it if it differs. */
+const BUILD = "2026-12-28.1";
+const fresh = async () => { try { if (document.querySelector("form textarea")) return;
+  const t = await (await fetch(location.pathname + "?t=" + Date.now(), {cache:"no-store"})).text(), v = /const BUILD = "([^"]+)"/.exec(t)?.[1];
+  if (!v || v === BUILD || sessionStorage.getItem("tt-tried") === v || document.querySelector("form textarea")) return;
+  sessionStorage.setItem("tt-tried", v); const q = new URLSearchParams(FIRST); q.set("v", v); location.replace(location.pathname + "?" + q); } catch {} };
+const FIRST = location.search; fresh();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { fresh(); } });
 const memo = k => { try { return JSON.parse(disk.get(k) || "null"); } catch { return null; } };
 const nextId = D => nextFor(D, "");
 const printedIn = (D, g) => { const m = memo("tt-printed") || {}, p = +D.printed || 0; return Math.max(+m[g] || 0, p && p < 900 && groupOf(String(p)) === g ? p : 0); };
