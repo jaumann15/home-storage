@@ -134,7 +134,9 @@ const byId = (a,b) => a.id.localeCompare(b.id, "en", {numeric:true});
 const norm = v => { v = String(v ?? "").trim().toUpperCase(); return /^\d+$/.test(v) ? String(+v).padStart(3,"0") : v; }; // Excel turns 001 into 1, so put the zeros back
 const nums = a => a.filter(x => /^\d+$/.test(x)).map(Number);
 const after = (D, id) => { const m = /^(.*?)(\d+)$/.exec(id); if (!m) return nextId(D); const used = new Set([...D.totes.map(t => t.id), ...(D.retired||[])]); let n = +m[2], x; do x = norm(m[1] + String(++n).padStart(m[2].length,"0")); while (used.has(x)); return x; };
-const nextId = (D, forLabels) => norm(Math.max(0, ...nums(D.totes.filter(t => t.notes !== "Sample").map(t => t.id)), ...nums(D.retired || []), forLabels ? +D.printed || 0 : 0) + 1);
+// samples live at 901 to 907, so numbers up there never decide what comes next
+const nextId = (D, forLabels) => { const used = new Set([...D.totes.map(t => t.id), ...(D.retired||[])]), low = a => a.filter(n => n < 900); let n = Math.max(0, ...low(nums([...used])), ...(forLabels ? low([+D.printed || 0]) : [])), x; do x = norm(++n); while (used.has(x)); return x; };
+const abc = l => [...l].sort((a,b) => (a === "Other") - (b === "Other") || a.localeCompare(b,"en",{numeric:true,sensitivity:"base"}));
 const hay = t => [t.id,t.name,t.kind,t.location,t.category,t.season,t.person,t.color,t.size,t.status,t.notes].join(" ").toLowerCase();
 const ihay = i => (i.name + " " + (i.note||"") + " " + (i.keywords||"")).toLowerCase();
 const NUM = {a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12};
@@ -383,6 +385,7 @@ function App(){
     label:async (ids,S=SHEETS.b,skip=0) => { setBusy(true); try { await saveFile(`labels ${ids[0]}.pdf`, await labelPdf(ids,location.origin + location.pathname.replace(/index\.html$/,""),S,skip)); const top = Math.max(0,...nums(ids)); if (top > (+D.printed||0)) setD(await call("printed",{n:top})); } catch (x) { say(x?.message || "The labels were not saved."); } setBusy(false); }};
   const T = D?.totes || [], lists = D ? {...LISTS, ...Object.fromEntries(Object.entries(D.lists).filter(([,v]) => v.length))} : LISTS;
   lists.status = lists.status.filter(x => x !== "Deleted");
+  Object.keys(lists).forEach(k => { if (k !== "size" && k !== "spot") lists[k] = abc(lists[k]); }); // sizes and spots keep their natural order
   const words = qs.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const L = useMemo(() => T.filter(t => (!loc || t.location === loc) && (!who || t.person === who) && (!st || t.status === st) && (!kat || t.category === kat) && (!att || !T.some(ATT[att]) || ATT[att](t)) && words.every(w => hay(t).includes(w) || t.items.some(i => ihay(i).includes(w)))).sort((a,b) => (b.id === norm(qs)) - (a.id === norm(qs)) || byId(a,b)), [D,qs,loc,who,st,kat,att]);
   const go = k => { setSel(null); if (k === "home") setOpen(""); if (k === "areas") setRoom(""); if (k === "add" && !f) setF({isNew:true,t:blank(nextId(D)),quick:""}); setTab(k); scrollTo(0,0); };
